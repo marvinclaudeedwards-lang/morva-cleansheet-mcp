@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.marvinclaudeedwards-lang/morva-cleansheet",
+  "title": "MORVA CleanSheet | SKU Inventory Reconciliation",
+  "description": "Compare store and warehouse stock by SKU, flag duplicates and preserve leading zeros.",
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/marvinclaudeedwards-lang/morva-cleansheet-mcp/releases/download/v0.3.0/morva-cleansheet-0.3.0.mcpb",
+      "fileSha256": "3acaec40e371d4c060445045b1cf36deccc869d01a0c678b6bdfe6f02cffc7e3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

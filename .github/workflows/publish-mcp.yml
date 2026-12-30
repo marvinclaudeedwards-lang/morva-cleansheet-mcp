@@ -1,0 +1,30 @@
+name: Register CleanSheet 0.3.0
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  register:
+    if: github.repository == 'marvinclaudeedwards-lang/morva-cleansheet-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the approved public listing and released bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' -fsSL --retry 2 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
+          echo '1f2f490549ebf997cda9f19f654f17c6fe49fcbe9f63e716cb87ba650cceb487  server.json' | sha256sum --check -
+          curl --proto '=https' -fsSL --retry 2 "https://github.com/$GITHUB_REPOSITORY/releases/download/v0.3.0/morva-cleansheet-0.3.0.mcpb" -o release.mcpb
+          echo '3acaec40e371d4c060445045b1cf36deccc869d01a0c678b6bdfe6f02cffc7e3  release.mcpb' | sha256sum --check -
+      - name: Verify the official publisher and submit the reviewed listing
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' -fsSL --retry 2 'https://github.com/modelcontextprotocol/registry/releases/download/v1.8.59/mcp-publisher_linux_amd64.tar.gz' -o publisher.tar.gz
+          echo 'e0ba114f5b674f9284de511a88103fbd9a3ec0020c036638ac755adca86e9808  publisher.tar.gz' | sha256sum --check -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json --offline
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
