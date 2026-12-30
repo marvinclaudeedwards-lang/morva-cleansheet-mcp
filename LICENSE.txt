@@ -1,0 +1,12 @@
+MORVA CleanSheet 0.3.0
+
+Permission is granted to install and run the MORVA components of this release
+at no charge for personal use and internal business operations, including
+use through an AI agent. You may make the copies necessary to do so.
+
+Other rights, including redistribution, resale and offering the software
+as a hosted service to others, are reserved. This notice does not restrict
+the rights granted under separate third-party licenses. The bundled
+Papa Parse component is covered by third_party/PapaParse-LICENSE.txt.
+
+Check all results against original inventory records before making changes.
